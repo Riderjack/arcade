@@ -29,10 +29,10 @@ const CONFIG = {
     { name: "SNAKE DUEL",     folder: "snake-duel",     tagline: "Coming soon",        color: "#39ff6a", comingSoon: true },
   ],
 
-  // true  = joysticks are mounted turned sideways, so "push toward the
-  //         other player" moves the highlight UP for both players.
-  // false = use the normal up/down axis of each stick.
-  ROTATE_STICKS: true,
+  // false = each stick already reports "up" when pushed away from its player
+  //         (toward the screen). Tested on the real table, Dec 2026.
+  // true  = only if a stick is ever mounted turned sideways.
+  ROTATE_STICKS: false,
 
   // Seconds with no input before the menu starts cycling by itself.
   ATTRACT_DELAY_SEC: 30,
@@ -133,7 +133,8 @@ addEventListener("keydown", (e) => {
 // ---------- gamepads ----------
 // One push = one step. Hold = repeat after 350 ms, then every 150 ms.
 const DEAD_ZONE = 0.5, REPEAT_DELAY = 350, REPEAT_RATE = 150;
-const LAUNCH_BUTTONS = [0, 1, 2, 8, 9];
+// Encoder wiring: red = 3, blue = 1, green = 0, back row = 2, 4, 5, Start = 9.
+const LAUNCH_BUTTONS = [3, 1, 0, 2, 4, 5, 9];
 const padState = {};   // per pad index: { dir, heldSince, lastRepeat, launchHeld }
 
 function readDirection(pad) {
